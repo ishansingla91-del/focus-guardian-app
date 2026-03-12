@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Focus Guardian Ultra",
+  "version": "2.0.0",
+  "description": "Strict study discipline blocker. Beyond Regain logic.",
+  "permissions": ["storage", "alarms", "tabs", "notifications", "declarativeNetRequest"],
+  "host_permissions": ["*://*.youtube.com/*", "*://*.instagram.com/*", "*://*.facebook.com/*", "*://*.reddit.com/*", "*://*.x.com/*", "*://*.twitter.com/*", "*://*.tiktok.com/*", "*://*.twitch.tv/*", "*://*.discord.com/*", "*://*.netflix.com/*", "*://*.primevideo.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "focus_blocking_rules", "enabled": true, "path": "rules.json" }]
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["youtube-filter.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    },
+    {
+      "matches": ["*://*.instagram.com/*", "*://*.facebook.com/*", "*://*.reddit.com/*", "*://*.x.com/*", "*://*.twitter.com/*", "*://*.tiktok.com/*", "*://*.twitch.tv/*", "*://*.discord.com/*", "*://*.netflix.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["block.html", "block.js", "icon-128.png"], "matches": ["<all_urls>"] }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "focus-guardian-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js --config vite.config.ts",
+    "build": "node ./node_modules/typescript/bin/tsc && node ./node_modules/vite/bin/vite.js build --config vite.config.ts",
+    "tauri:dev": "node ./node_modules/@tauri-apps/cli/tauri.js dev --config tauri.config.json",
+    "tauri:build": "node ./node_modules/@tauri-apps/cli/tauri.js build --config tauri.config.json",
+    "typecheck": "node ./node_modules/typescript/bin/tsc --noEmit"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@types/node": "^24.3.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "appName": "Focus Guardian",
+  "version": "1.0.0",
+
+  "studyMode": "strict",
+
+  "session": {
+    "defaultDurationMinutes": 90,
+    "minDurationMinutes": 15,
+    "maxDurationMinutes": 480,
+
+    "autoRestoreAfterRestart": true,
+
+    "youtubeScoreThreshold": 6,
+    "minEducationalDurationSeconds": 480,
+
+    "heartbeatIntervalSeconds": 30,
+    "extensionHeartbeatTimeoutSeconds": 120
+  },
+
+  "security": {
+    "requireAdminPinToExit": true,
+    "maxExitAttempts": 3,
+    "lockAfterFailedExitAttempts": true,
+    "logViolationAttempts": true
+  },
+
+  "youtubeFiltering": {
+    "hideHomeFeed": true,
+    "hideShorts": true,
+    "hideTrending": true,
+    "hideExplore": true,
+    "hideComments": true,
+    "hideSidebarRecommendations": true,
+    "hideEndScreenSuggestions": true,
+    "disableAutoplay": true,
+
+    "enforceChannelWhitelist": false,
+    "enableKeywordScoring": true
+  },
+
+  "educationalKeywords": [
+    "math",
+    "physics",
+    "chemistry",
+    "biology",
+    "science",
+    "lecture",
+    "tutorial",
+    "lesson",
+    "iit",
+    "jee",
+    "neet",
+    "ncert",
+    "algebra",
+    "calculus",
+    "trigonometry",
+    "mechanics",
+    "organic chemistry",
+    "programming",
+    "coding",
+    "python",
+    "computer science"
+  ],
+
+  "bannedKeywords": [
+    "prank",
+    "vlog",
+    "roast",
+    "reaction",
+    "meme",
+    "gaming",
+    "gameplay",
+    "edit",
+    "music video",
+    "challenge"
+  ],
+
+  "trustedChannels": [
+    "Khan Academy",
+    "3Blue1Brown",
+    "Physics Wallah",
+    "MIT OpenCourseWare",
+    "Neso Academy",
+    "Unacademy JEE",
+    "CrashCourse"
+  ],
+
+  "blockedDomains": [
+    "instagram.com",
+    "facebook.com",
+    "reddit.com",
+    "x.com",
+    "tiktok.com",
+    "twitch.tv",
+    "discord.com",
+    "netflix.com",
+    "primevideo.com"
+  ],
+
+  "watchdog": {
+    "enabled": true,
+    "checkIntervalSeconds": 15,
+    "restartExtensionIfDisabled": true,
+    "showFullscreenWarningOnViolation": true
+  }
+}

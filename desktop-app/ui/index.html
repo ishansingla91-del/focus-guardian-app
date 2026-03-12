@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Focus Guardian</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="ambient-glow ambient-left"></div>
+    <div class="ambient-glow ambient-right"></div>
+
+    <main class="layout">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Focus Guardian</p>
+          <h1>Study Discipline Dashboard</h1>
+        </div>
+        <button id="refreshButton" class="ghost">Refresh</button>
+      </header>
+
+      <section class="panel">
+        <h2>Start Focus Session</h2>
+        <form id="startSessionForm" class="grid-form">
+          <label>
+            Duration (minutes)
+            <input id="durationMinutes" type="number" min="15" max="480" value="90" required />
+          </label>
+          <label>
+            Study Goal
+            <input id="studyGoal" type="text" maxlength="120" placeholder="IIT-JEE Physics Revision" required />
+          </label>
+          <label>
+            Admin PIN
+            <input id="startPin" type="password" minlength="4" required />
+          </label>
+          <button type="submit">Start Session</button>
+        </form>
+      </section>
+
+      <section class="panel dashboard">
+        <div class="row-between">
+          <h2>Session Status</h2>
+          <span id="sessionBadge" data-mode="idle">Idle</span>
+        </div>
+        <div class="stats-grid">
+          <article>
+            <p>Goal</p>
+            <strong id="goalText">--</strong>
+          </article>
+          <article>
+            <p>Remaining</p>
+            <strong id="timerText">00:00:00</strong>
+          </article>
+          <article>
+            <p>Window</p>
+            <strong id="windowText">--</strong>
+          </article>
+          <article>
+            <p>Extension</p>
+            <strong id="extensionStatusText">Disconnected</strong>
+          </article>
+        </div>
+
+        <form id="endSessionForm" class="end-form">
+          <label>
+            End Session (Admin PIN)
+            <input id="endSessionPin" type="password" minlength="4" required />
+          </label>
+          <button type="submit" class="danger">End Session</button>
+        </form>
+
+        <p id="statusText" class="status">Ready.</p>
+      </section>
+
+      <section class="panel split">
+        <article>
+          <h2>Violation Log</h2>
+          <ul id="violationList" class="log-list">
+            <li>No violations logged.</li>
+          </ul>
+        </article>
+        <article>
+          <h2>Session History</h2>
+          <ul id="historyList" class="log-list">
+            <li>No completed sessions yet.</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <div id="watchdogOverlay" class="overlay hidden">
+      <div class="overlay-card warning">
+        <h3>Focus Watchdog Alert</h3>
+        <p id="watchdogMessage"></p>
+      </div>
+    </div>
+
+    <div id="closeOverlay" class="overlay hidden">
+      <div class="overlay-card">
+        <h3>Close Protection</h3>
+        <p id="closeOverlayStatus"></p>
+        <label>
+          Admin PIN
+          <input id="closePin" type="password" minlength="4" />
+        </label>
+        <div class="actions">
+          <button id="confirmCloseButton" class="danger">Unlock & Close</button>
+          <button id="cancelCloseButton" class="ghost">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

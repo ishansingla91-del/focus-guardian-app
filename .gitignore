@@ -1,0 +1,27 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Archives / temp
+*.zip
+*.log
+*.tmp
+import_focus_guardian_fixed_*/
+
+# Node
+node_modules/
+desktop-app/node_modules/
+npm-debug.log*
+
+# Build outputs
+desktop-app/dist/
+desktop-app/src-tauri/target/
+extension/_metadata/
+
+# Rust
+**/*.rs.bk
+
+# Tauri runtime data (if any local)
+desktop-app/src-tauri/.cargo/

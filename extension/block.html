@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Focus Mode Active</title>
+    <link rel="stylesheet" href="block.css" />
+  </head>
+  <body>
+    <main class="block-layout">
+      <section class="card">
+        <p class="eyebrow">Focus Guardian</p>
+        <h1>Focus Mode Active — Return to Study</h1>
+        <p class="description">
+          Distracting content is blocked while your session is running.
+        </p>
+
+        <div class="stats">
+          <div class="stat">
+            <span class="label">Blocked Source</span>
+            <strong id="sourceValue">Loading...</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Study Goal</span>
+            <strong id="goalValue">Loading...</strong>
+          </div>
+          <div class="stat">
+            <span class="label">Time Remaining</span>
+            <strong id="timerValue">--:--:--</strong>
+          </div>
+        </div>
+
+        <form id="unlockForm" autocomplete="off">
+          <label for="adminPin">Admin PIN to end session early</label>
+          <div class="pin-row">
+            <input id="adminPin" name="adminPin" type="password" inputmode="numeric" minlength="4" required />
+            <button type="submit">End Session</button>
+          </div>
+        </form>
+
+        <p class="status-message" id="statusMessage"></p>
+      </section>
+    </main>
+    <script src="block.js"></script>
+  </body>
+</html>
