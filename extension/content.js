@@ -197,7 +197,8 @@
   }
 
   function bindSessionUpdates() {
-    chrome.runtime.onMessage.addListener((message) => {
+    chrome.runtime.onMessage.addListener((message, sender) => {
+      if (sender.id !== chrome.runtime.id) return;
       if (message?.type === "fg.sessionUpdated") {
         debounceEnforce("session-updated");
       }
